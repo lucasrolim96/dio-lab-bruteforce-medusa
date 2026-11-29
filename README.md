@@ -268,7 +268,17 @@ dio-lab-bruteforce-medusa/
 
 ---
 
-## 10. Conclusão e Autor
+## 10. Projeto adicional: sinais de malware
+
+Também inclui neste repositório um laboratório didático sobre ransomware e keylogger. Ele analisa apenas eventos fictícios e sugere medidas de proteção; não coleta teclas, não altera arquivos e não envia dados.
+
+- [README do laboratório](lab-captura-segura/README.md)
+- [Script Python](lab-captura-segura/main.py)
+- [Relatório final](lab-captura-segura/relatorio_final.md)
+
+---
+
+## 11. Conclusão e Autor
 
 Os testes executados comprovaram que senhas previsíveis e serviços sem limites de tentativas representam uma das portas de entrada mais comuns para invasores em ambientes corporativos. A segurança efetiva de uma rede depende da aplicação do princípio de **Defesa em Profundidade** (*Defense in Depth*), combinando senhas fortes, MFA, monitoramento de logs e políticas rigorosas de bloqueio.
 
