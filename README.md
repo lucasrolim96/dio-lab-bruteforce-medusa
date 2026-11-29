@@ -21,7 +21,8 @@
 - [7. Comparativo entre Ferramentas de Auditoria](#7-comparativo-entre-ferramentas-de-auditoria)
 - [8. Medidas de Mitigação e Hardening](#8-medidas-de-mitigação-e-hardening)
 - [9. Estrutura do Repositório](#9-estrutura-do-repositório)
-- [10. Conclusão e Autor](#10-conclusão-e-autor)
+- [10. Projeto adicional: sinais de malware](#10-projeto-adicional-sinais-de-malware)
+- [11. Conclusão e Autor](#11-conclusão-e-autor)
 
 ---
 
