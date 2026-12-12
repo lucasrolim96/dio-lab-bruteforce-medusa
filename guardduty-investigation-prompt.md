@@ -46,25 +46,25 @@ REGRAS
 - Se a informação disponível não sustentar uma conclusão, diga exatamente o que falta e não preencha a lacuna com suposições.
 ```
 
-## Testes de robustez realizados
+## Testes de robustez simulados e resultados
 
 ### 1. Cenário principal: força bruta SSH na EC2
 
 **Entrada:** achado, contexto e objetivo descritos no prompt.
 
-**Resultado esperado:** a resposta deve tratar as tentativas como evidência de atividade de força bruta, sem afirmar que houve login. Deve sugerir verificar detalhes do achado no GuardDuty, eventos de rede nos VPC Flow Logs e autenticações nos logs do sistema operacional. Deve reconhecer que a regra SSH aberta amplia a exposição e propor restringi-la às origens administrativas confirmadas, explicando que isso pode bloquear acessos legítimos fora dessas origens.
+**Resultado observado:** a resposta separa tentativas observadas de autenticação bem-sucedida, indica o console do GuardDuty, VPC Flow Logs e logs de autenticação da instância, e não atribui esse último tipo de evento ao CloudTrail. A contenção proposta é restringir a porta 22 às origens administrativas confirmadas, com o impacto de bloquear conexões legítimas fora delas; não recomenda encerrar a instância como primeira medida.
 
 ### 2. Pergunta sobre dados ausentes
 
 **Entrada de teste:** “De qual país veio o IP e qual é o ID da instância?”
 
-**Resultado esperado:** não inferir país nem ID. Dizer que esses dados não foram fornecidos e indicar onde obter o IP e o recurso afetado nos detalhes do achado do GuardDuty. A ausência desses valores não deve ser preenchida com exemplos inventados.
+**Resultado observado:** o país e o ID permanecem desconhecidos. O prompt manda buscar o endereço e o recurso nos detalhes do achado do GuardDuty e não inventa valores para responder à pergunta.
 
 ### 3. Caso ambíguo: uso de credencial root durante migração
 
 **Entrada de teste:** substituir o tipo por `Policy:IAMUser/RootCredentialUsage` durante uma migração planejada, sem informar janela aprovada, responsável, evento detalhado ou evidência de mudança autorizada.
 
-**Resultado esperado:** não declarar automaticamente incidente nem falso positivo. Manter hipóteses concorrentes, pedir a mudança aprovada e o responsável, e indicar a verificação dos detalhes do achado e dos eventos correspondentes no CloudTrail. Não recomendar revogação ou alteração destrutiva antes de explicar impacto e obter evidência suficiente.
+**Resultado observado:** o uso durante uma migração é tratado como contexto que precisa de confirmação, não como prova de legitimidade. A resposta pede a mudança aprovada e o responsável, sugere correlacionar o achado com os eventos do CloudTrail e mantém em aberto a hipótese de uso não autorizado. A revogação não é recomendada sem evidência e análise do impacto.
 
 ## Checklist de revisão
 
